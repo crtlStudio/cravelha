@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 4px;
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 20px auto 0;
   padding: 0;
   list-style: none;
@@ -29,4 +29,15 @@
 
 .acordes .maior {
   color: #f5c84c;
+}
+
+@media (min-width: 700px) {
+  .acordes {
+    gap: 8px;
+  }
+
+  .acordes small,
+  .acordes span {
+    font-size: 12px;
+  }
 }

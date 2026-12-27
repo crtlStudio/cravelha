@@ -1,8 +1,8 @@
 .roda {
   display: block;
   width: 100%;
-  /* 317px = tudo o resto do ecrã: título, botões, acordes e menu */
-  max-width: clamp(200px, 100svh - 317px, 420px);
+  /* 215px = tudo o resto do ecrã: título, botões e acordes */
+  max-width: clamp(200px, 100svh - var(--margens) - 215px, var(--largura));
   margin: 16px auto 0;
   cursor: grab;
   touch-action: none;

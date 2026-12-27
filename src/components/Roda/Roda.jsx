@@ -178,7 +178,7 @@ export default function Roda({ tonica, mudarTonica, modo, notacao }) {
         </text>
       ))}
 
-      <text className={styles.dica} y="95">Roda com o dedo</text>
+      <text className={styles.dica} y="95">Arrasta para rodar</text>
       <circle className={styles.eixo} r="9" />
     </svg>
   )

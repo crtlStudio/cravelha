@@ -69,3 +69,40 @@
   outline-offset: -6px;
   border-radius: 18px;
 }
+
+@media (min-width: 700px) {
+  .menu {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: column;
+    justify-content: center;
+    width: 96px;
+    height: auto;
+    border-radius: 0 40px 40px 0;
+  }
+
+  /* as cordas ficam ao alto, na beira do menu */
+  .menu::before,
+  .menu::after {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    height: auto;
+    background: linear-gradient(#8a6420, #f6d98b, #b8862f, #f6d98b, #8a6420);
+  }
+
+  .menu::before {
+    right: 9px;
+    width: 1px;
+  }
+
+  .menu::after {
+    right: 4px;
+    width: 2px;
+  }
+
+  .botao {
+    flex: 0 1 96px;
+  }
+}

@@ -1,3 +1,9 @@
+/* Tablet e computador: a partir de 700px, o menu passa para o lado (ver Menu.module.css) */
+:root {
+  --largura: 420px; /* máxima do conteúdo */
+  --margens: 102px; /* de cima e de baixo do main, somadas */
+}
+
 * {
   box-sizing: border-box;
 }
@@ -13,4 +19,15 @@ body {
 main {
   padding: 12px 20px 90px;
   text-align: center;
+}
+
+@media (min-width: 700px) {
+  :root {
+    --largura: 560px;
+    --margens: 48px;
+  }
+
+  main {
+    padding: 24px 32px 24px 128px;
+  }
 }

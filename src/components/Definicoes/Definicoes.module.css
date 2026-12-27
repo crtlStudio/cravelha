@@ -1,6 +1,6 @@
 .topo {
   position: relative;
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 0 auto 10px;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .lista {
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 0 auto;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.06);

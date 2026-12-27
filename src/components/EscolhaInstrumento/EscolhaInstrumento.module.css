@@ -1,7 +1,7 @@
 .escolhas {
   display: grid;
   gap: 8px;
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 8px auto 0;
 }
 

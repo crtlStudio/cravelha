@@ -2,8 +2,8 @@
   --luz: #f5c84c;
   display: block;
   width: 100%;
-  /* 397px = tudo o resto do ecrã do Afinador; 320 / 230 = proporção do mostrador */
-  max-width: clamp(240px, (100svh - 397px) * 320 / 230, 420px);
+  /* 295px = tudo o resto do ecrã do Afinador; 320 / 230 = proporção do mostrador */
+  max-width: clamp(240px, (100svh - var(--margens) - 295px) * 320 / 230, var(--largura));
   margin: 20px auto;
 }
 

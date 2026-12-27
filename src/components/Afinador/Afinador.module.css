@@ -6,7 +6,7 @@
   display: flex;
   justify-content: space-between;
   gap: 6px;
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 0 auto;
 }
 
@@ -33,7 +33,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  max-width: 420px;
+  max-width: var(--largura);
   margin: 8px auto 0;
   color: #b9b0a4;
   font-size: 12px;
