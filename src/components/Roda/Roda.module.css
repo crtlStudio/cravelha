@@ -1,0 +1,73 @@
+.roda {
+  display: block;
+  width: 100%;
+  /* 317px = tudo o resto do ecrã: título, botões, acordes e menu */
+  max-width: clamp(200px, 100svh - 317px, 420px);
+  margin: 16px auto 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.disco {
+  transition: transform 0.4s ease-out;
+}
+
+.preso {
+  transition: none;
+}
+
+.tampa {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.casa {
+  fill: #2f2817;
+  stroke: #f5c84c;
+}
+
+.tonica {
+  fill: #f5c84c;
+  stroke: #f5c84c;
+}
+
+.roda text {
+  fill: #ffffff;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.roda .escuro {
+  fill: #1c1508;
+}
+
+.roda .anel0 {
+  font-size: 23px;
+}
+
+.roda .anel1 {
+  font-size: 15px;
+}
+
+.roda .anel2 {
+  font-size: 10px;
+}
+
+.roda .grau {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.roda .dica {
+  fill: #a59c90;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.eixo {
+  fill: #f5c84c;
+}

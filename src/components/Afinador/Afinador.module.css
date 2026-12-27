@@ -1,0 +1,61 @@
+.titulo {
+  margin: 0;
+}
+
+.cordas {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cordas button {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f2f2;
+  font: 600 16px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.cordas .ativa {
+  border-color: #f5c84c;
+  background: #f5c84c;
+  color: #1c1508;
+}
+
+.legenda {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 420px;
+  margin: 8px auto 0;
+  color: #b9b0a4;
+  font-size: 12px;
+  text-align: left;
+}
+
+.legenda span:last-child {
+  text-align: right;
+}
+
+.legenda button {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: none;
+  color: #b9b0a4;
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.legenda [aria-pressed='true'] {
+  border-color: #f5c84c;
+  color: #f5c84c;
+}

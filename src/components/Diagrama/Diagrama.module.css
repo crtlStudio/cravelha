@@ -1,0 +1,36 @@
+.diagrama {
+  display: block;
+  width: 100%;
+  height: 112px;
+}
+
+.traste {
+  stroke: rgba(255, 255, 255, 0.25);
+}
+
+.corda {
+  stroke: #b8862f;
+}
+
+.pestanaBraco {
+  stroke: #f6ebdd;
+  stroke-width: 3;
+}
+
+.dedo {
+  fill: #f5c84c;
+}
+
+.pestana {
+  stroke: #f5c84c;
+  stroke-width: 10.4;
+  stroke-linecap: round;
+}
+
+.topo,
+.casa {
+  fill: #b9b0a4;
+  font-size: 10px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}

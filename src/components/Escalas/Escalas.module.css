@@ -1,0 +1,32 @@
+.titulo {
+  margin: 0 0 12px;
+}
+
+.acordes {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 420px;
+  margin: 20px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acordes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.acordes small,
+.acordes span {
+  color: #b9b0a4;
+  font-size: 11px;
+}
+
+.acordes .maior {
+  color: #f5c84c;
+}

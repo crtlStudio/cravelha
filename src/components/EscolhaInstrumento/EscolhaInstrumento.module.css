@@ -1,0 +1,49 @@
+.escolhas {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin: 8px auto 0;
+}
+
+.escolhas label {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  padding: 0 4px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #b9b0a4;
+  font-size: 13px;
+  text-align: left;
+}
+
+.escolhas select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 24px 0 4px;
+  border: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5c84c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 4px center / 16px;
+  appearance: none;
+  color: #ffffff;
+  font: 600 16px system-ui, sans-serif;
+}
+
+/* A lista que abre precisa de fundo próprio, senão fica branco sobre branco */
+.escolhas :is(option, optgroup) {
+  background: #26231e;
+}
+
+/* Só há uma afinação: é informação, não uma escolha */
+.escolhas label:has(select:disabled) {
+  border-color: transparent;
+  background: none;
+}
+
+.escolhas select:disabled {
+  background: none;
+  color: inherit;
+  opacity: 1;
+  font-weight: 400;
+}

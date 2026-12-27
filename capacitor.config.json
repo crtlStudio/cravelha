@@ -1,0 +1,11 @@
+{
+  "appId": "pt.cravelha.app",
+  "appName": "Cravelha",
+  "webDir": "dist",
+  "backgroundColor": "#121214",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  }
+}
