@@ -1,7 +1,12 @@
 /* Tablet e computador: a partir de 700px, o menu passa para o lado (ver Menu.module.css) */
 :root {
   --largura: 420px; /* máxima do conteúdo */
-  --margens: 102px; /* de cima e de baixo do main, somadas */
+  /* entalhe e barras do telemóvel, por cima dos quais a página é desenhada */
+  --topo: env(safe-area-inset-top, 0px);
+  --fundo: env(safe-area-inset-bottom, 0px);
+  --esquerda: env(safe-area-inset-left, 0px);
+  --direita: env(safe-area-inset-right, 0px);
+  --margens: calc(102px + var(--topo) + var(--fundo)); /* de cima e de baixo do main, somadas */
 }
 
 * {
@@ -17,17 +22,17 @@ body {
 }
 
 main {
-  padding: 12px 20px 90px;
+  padding: calc(12px + var(--topo)) calc(20px + var(--direita)) calc(90px + var(--fundo)) calc(20px + var(--esquerda));
   text-align: center;
 }
 
 @media (min-width: 700px) {
   :root {
     --largura: 560px;
-    --margens: 48px;
+    --margens: calc(48px + var(--topo) + var(--fundo));
   }
 
   main {
-    padding: 24px 32px 24px 128px;
+    padding: calc(24px + var(--topo)) calc(32px + var(--direita)) calc(24px + var(--fundo)) calc(128px + var(--esquerda));
   }
 }

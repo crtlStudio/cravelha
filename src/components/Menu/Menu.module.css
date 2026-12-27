@@ -1,8 +1,9 @@
 .menu {
     position: fixed;
-    bottom: calc(0px + env(safe-area-inset-bottom));
+    bottom: 0;
     width:100%;
-    height: 80px;
+    height: calc(80px + var(--fundo));
+    padding-bottom: var(--fundo);
     display: flex;
     overflow: hidden;
     border-radius: 40px 40px 0 0;
@@ -24,12 +25,12 @@
 }
 
 .menu::before {
-  top: calc(50% - 5px);
+  top: 35px;
   height: 1px;
 }
 
 .menu::after {
-  top: calc(50% + 3px);
+  top: 43px;
   height: 2px;
 }
 
@@ -77,8 +78,9 @@
     left: 0;
     flex-direction: column;
     justify-content: center;
-    width: 96px;
+    width: calc(96px + var(--esquerda));
     height: auto;
+    padding: var(--topo) 0 var(--fundo) var(--esquerda);
     border-radius: 0 40px 40px 0;
   }
 
