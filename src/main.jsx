@@ -8,3 +8,6 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+// Só no site: a app Android já traz os ficheiros e ficaria presa a uma versão antiga
+if (import.meta.env.PROD && !window.Capacitor) navigator.serviceWorker?.register('/sw.js')
