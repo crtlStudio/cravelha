@@ -11,19 +11,31 @@ function instrumentoGuardado() {
   return INSTRUMENTOS.find((i) => i.id === id) ?? INSTRUMENTOS[0]
 }
 
+const DESBLOQUEAR = window.Capacitor
+  ? 'O microfone está bloqueado. Nas definições do telemóvel, abre Aplicações > Cravelha > Permissões e permite o Microfone.'
+  : 'O microfone está bloqueado neste site. Toca no ícone ao lado do endereço, abre as definições do site e, em Microfone, escolhe Permitir.'
+
 export default function Afinador({ notacao }) {
   const [instrumento, setInstrumento] = useState(instrumentoGuardado)
   const [corda, setCorda] = useState(0)
   const [automatico, setAutomatico] = useState(true)
   const [frequencia, setFrequencia] = useState(null)
-  const [semMicrofone, setSemMicrofone] = useState(false)
+  const [falha, setFalha] = useState(null) // null, 'erro' ou 'bloqueado'
+  const [tentativa, setTentativa] = useState(0)
 
   const aoOuvir = useEffectEvent((ouvida) => {
+    setFalha(null)
     setFrequencia(ouvida)
     if (automatico && ouvida) setCorda(cordaMaisProxima(ouvida, instrumento, corda))
   })
 
-  useEffect(() => ouvirMicrofone((ouvida) => aoOuvir(ouvida), () => setSemMicrofone(true)), [])
+  const aoFalhar = useEffectEvent((bloqueado) => {
+    setFrequencia(null)
+    setFalha(bloqueado ? 'bloqueado' : 'erro')
+  })
+
+  // Cada tentativa volta a pedir o microfone
+  useEffect(() => ouvirMicrofone((ouvida) => aoOuvir(ouvida), (bloqueado) => aoFalhar(bloqueado)), [tentativa])
 
   function escolherCorda(i) {
     setCorda(i)
@@ -45,8 +57,15 @@ export default function Afinador({ notacao }) {
         nota={escrever(instrumento.cordas[corda], notacao)}
         legenda={`${instrumento.cordas.length - corda}ª corda`}
         desvio={frequencia && calcularDesvio(frequencia, instrumento.cordas[corda])}
-        aviso={semMicrofone ? 'Sem acesso ao microfone' : undefined}
+        aviso={falha ? 'Sem acesso ao microfone' : undefined}
       />
+
+      {falha && (
+        <div className={styles.microfone} role="status">
+          {falha === 'bloqueado' && <p>{DESBLOQUEAR}</p>}
+          <button onClick={() => setTentativa(tentativa + 1)}>Ativar microfone</button>
+        </div>
+      )}
 
       <div className={styles.cordas}>
         {instrumento.cordas.map((nota, i) => (

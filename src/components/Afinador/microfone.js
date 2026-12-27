@@ -59,7 +59,19 @@ export function cordaMaisProxima(frequencia, { cordas, oitavas }, atual) {
   return custos.indexOf(Math.min(...custos))
 }
 
-// Chama aoOuvir(frequência ou null) várias vezes por segundo. Devolve a função que desliga
+// Bloqueado: o browser recusa sem voltar a perguntar. Se só fechou a pergunta, fica 'prompt'
+async function estaBloqueado(erro) {
+  if (erro.name !== 'NotAllowedError') return false
+  if (window.Capacitor) return true
+  try {
+    return (await navigator.permissions.query({ name: 'microphone' })).state === 'denied'
+  } catch {
+    return true // há browsers que não sabem responder: mais vale explicar
+  }
+}
+
+// Chama aoOuvir(frequência ou null) várias vezes por segundo, ou aoFalhar(bloqueado).
+// Devolve a função que desliga
 export function ouvirMicrofone(aoOuvir, aoFalhar) {
   let desligado = false
   let fluxo, contexto, relogio
@@ -70,7 +82,10 @@ export function ouvirMicrofone(aoOuvir, aoFalhar) {
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     })
     if (desligado) return desligar() // saiu do ecrã antes de autorizar
-    fluxo.getAudioTracks()[0].onended = aoFalhar
+    fluxo.getAudioTracks()[0].onended = () => {
+      clearInterval(relogio)
+      aoFalhar(false)
+    }
 
     contexto = new AudioContext()
     contexto.resume()
@@ -95,8 +110,9 @@ export function ouvirMicrofone(aoOuvir, aoFalhar) {
     contexto?.close()
   }
 
-  ligar().catch(() => {
-    if (!desligado) aoFalhar()
+  ligar().catch(async (erro) => {
+    const bloqueado = await estaBloqueado(erro)
+    if (!desligado) aoFalhar(bloqueado)
   })
   return desligar
 }

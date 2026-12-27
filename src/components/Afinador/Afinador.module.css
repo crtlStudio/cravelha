@@ -2,6 +2,28 @@
   margin: 0;
 }
 
+.microfone {
+  max-width: var(--largura);
+  margin: 0 auto 16px;
+  color: #b9b0a4;
+  font-size: 13px;
+}
+
+.microfone p {
+  margin: 0 0 10px;
+}
+
+.microfone button {
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5c84c;
+  color: #1c1508;
+  font: 600 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
 .cordas {
   display: flex;
   justify-content: space-between;
