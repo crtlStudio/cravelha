@@ -1,4 +1,4 @@
-import { IGUAIS } from './viola'
+import { IGUAIS } from './viola.js'
 
 // Ukulele em Sol Dó Mi Lá. As posições leem-se como na viola, da 4.ª corda para a 1.ª
 const POSICOES = {
@@ -19,6 +19,7 @@ const POSICOES = {
   },
 }
 
-export function posicaoNoUkulele({ nota, tipo }) {
-  return POSICOES[tipo][IGUAIS[nota] ?? nota]
+// Só os acordes simples estão escritos: as variantes são calculadas
+export function posicaoNoUkulele({ nota, tipo, variante }) {
+  return variante ? undefined : POSICOES[tipo][IGUAIS[nota] ?? nota]
 }

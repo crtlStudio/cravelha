@@ -44,3 +44,21 @@
   justify-content: space-between;
   padding: 8px 8px 8px 16px;
 }
+
+/* No canto de baixo, à direita, por cima do menu */
+.versao {
+  position: fixed;
+  right: calc(20px + var(--direita));
+  bottom: calc(90px + var(--fundo));
+  margin: 0;
+  color: #a59c90;
+  font-size: 12px;
+}
+
+/* A partir de 700px o menu passa para o lado e o canto fica livre */
+@media (min-width: 700px) {
+  .versao {
+    right: calc(32px + var(--direita));
+    bottom: calc(24px + var(--fundo));
+  }
+}

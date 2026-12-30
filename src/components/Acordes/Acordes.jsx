@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Diagrama from '../Diagrama/Diagrama'
 import EscolhaInstrumento from '../EscolhaInstrumento/EscolhaInstrumento'
-import { acordesDaTonalidade, escrever } from '../../musica/acordes'
+import { VARIANTES, acordesDaTonalidade, comVariante, escrever, notasDoAcorde } from '../../musica/acordes'
 import { INSTRUMENTOS, posicaoDoAcorde } from '../../musica/instrumento'
 import styles from './Acordes.module.css'
 
@@ -16,16 +16,20 @@ export default function Acordes({ tonica, mudarTonica, modo, mudarModo, notacao 
   const [id, setId] = useState(() => localStorage.getItem('instrumento') ?? 'viola')
   const instrumento = INSTRUMENTOS.find((i) => i.id === id) ?? INSTRUMENTOS[0]
   const acordes = acordesDaTonalidade(tonica, modo)
+  // A variante escolhida em cada cartão, pelo grau: { I: '7M', V: '7m' }
+  const [variantes, setVariantes] = useState({})
 
   function escolherInstrumento(novo) {
     setId(novo.id)
     localStorage.setItem('instrumento', novo.id)
   }
 
+  // Noutra tonalidade, os cartões voltam aos acordes simples
   function escolherTonalidade(valor) {
     const [novaTonica, novoModo] = valor.split(' ')
     mudarTonica(novaTonica)
     mudarModo(novoModo)
+    setVariantes({})
   }
 
   return (
@@ -48,20 +52,50 @@ export default function Acordes({ tonica, mudarTonica, modo, mudarModo, notacao 
       </EscolhaInstrumento>
 
       <ol className={styles.lista}>
-        {acordes.map((acorde, i) => (
-          <li key={acorde.grau}>
-            <small>{acorde.grau}</small>
-            <strong>{escrever(acorde.nome, notacao)}</strong>
-            {instrumento.semTrastes ? (
-              <p className={styles.notas}>
-                {[0, 2, 4].map((salto) => escrever(acordes[(i + salto) % 7].nota, notacao)).join(' · ')}
-              </p>
-            ) : (
-              <Diagrama posicao={posicaoDoAcorde(instrumento, acorde)} />
-            )}
-          </li>
+        {acordes.map((acorde) => (
+          <Acorde
+            key={acorde.grau}
+            acorde={acorde}
+            variante={variantes[acorde.grau]}
+            escolherVariante={(v) => setVariantes((antes) => ({ ...antes, [acorde.grau]: v }))}
+            instrumento={instrumento}
+            notacao={notacao}
+          />
         ))}
       </ol>
     </>
+  )
+}
+
+// Um cartão: o nome, os botões das variantes e o diagrama
+function Acorde({ acorde, variante, escolherVariante, instrumento, notacao }) {
+  const mostrado = variante ? comVariante(acorde, variante) : acorde
+  // Sem trastes, ou se não houver posição que se toque, mostra só as notas
+  const posicao = !instrumento.semTrastes && posicaoDoAcorde(instrumento, mostrado)
+
+  return (
+    <li>
+      <small>{acorde.grau}</small>
+      <strong>{escrever(mostrado.nome, notacao)}</strong>
+      <div className={styles.variantes}>
+        {VARIANTES[acorde.tipo].map(([v]) => (
+          <button
+            key={v}
+            className={v === variante ? styles.ativa : ''}
+            aria-pressed={v === variante}
+            onClick={() => escolherVariante(v === variante ? null : v)}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      {posicao ? (
+        <Diagrama posicao={posicao} />
+      ) : (
+        <p className={styles.notas}>
+          {notasDoAcorde(mostrado).map((nota) => escrever(nota, notacao)).join(' · ')}
+        </p>
+      )}
+    </li>
   )
 }

@@ -17,7 +17,7 @@ export default function App() {
   const [anterior, setAnterior] = useState('escalas')
   const [tonica, setTonica] = useState('Dó')
   const [modo, setModo] = useState('maior')
-  const [notacao, setNotacao] = useState(localStorage.getItem('notacao') ?? 'Dó Ré Mi')
+  const [notacao, setNotacao] = useState(() => localStorage.getItem('notacao') ?? 'Dó Ré Mi')
   const EcraAtual = ECRAS[ecra]
 
   function mudarEcra(novo) {

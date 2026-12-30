@@ -12,11 +12,18 @@
   list-style: none;
 }
 
+/* Rebaixados, como as casas da roda: sombra por dentro, mais forte em cima,
+   onde a luz não chega, e uma aresta dourada fina */
 .lista li {
   position: relative;
   padding: 10px 8px 12px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.7),
+    inset 0 0 4px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(245, 200, 76, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .lista small {
@@ -30,6 +37,35 @@
   display: block;
   margin-bottom: 4px;
   font-size: 20px;
+}
+
+/* Os botões das variantes (7, 7M, 6...), por cima do diagrama */
+/* Pequenos para caberem os quatro numa linha, mesmo no telemóvel mais estreito */
+.variantes {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.variantes button {
+  min-width: 26px;
+  padding: 2px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f2f2;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.variantes .ativa {
+  border-color: #f5c84c;
+  background: #f5c84c;
+  color: #1c1508;
 }
 
 .notas {

@@ -37,6 +37,8 @@ export function detetarFrequencia(amostras, taxa) {
 
   // O primeiro pico quase tão bom como o melhor: os seguintes são ciclos repetidos
   const pico = picos.find((i) => semelhanca[i] >= melhor * 0.95)
+  // Afina o pico entre amostras, com a parábola que passa pelos três pontos.
+  // Nunca divide por zero: um pico é mais alto do que o vizinho de trás
   const [antes, topo, depois] = semelhanca.slice(pico - 1, pico + 2)
   return taxa / (pico + (antes - depois) / (2 * (antes - 2 * topo + depois)))
 }

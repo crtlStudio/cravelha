@@ -19,19 +19,84 @@
   transition: none;
 }
 
-.tampa {
-  fill: rgba(255, 255, 255, 0.05);
-  stroke: rgba(255, 255, 255, 0.16);
+/* Os riscos claros do metal escovado */
+.brilho {
+  fill: #fff4dc;
+  pointer-events: none;
+}
+
+/* O aro dourado à volta da roda, e um fio mais fino por dentro */
+.aro {
+  fill: none;
+  stroke: url(#aro);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.aroDentro {
+  fill: none;
+  stroke: #d9ae55;
+  stroke-opacity: 0.3;
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+
+/* O mostrador do logótipo, em dourado */
+.logotipo {
+  fill: none;
+  stroke: url(#ouro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* Uma linha direita não tem largura, e o gradiente não se aplica: leva cor sólida */
+.agulha {
+  stroke: #f2d283;
+  stroke-width: 2.2;
+}
+
+.roda .nome {
+  fill: url(#ouro);
+  font-family: 'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+/* Setas curvas em dourado claro, discretas */
+.seta {
+  fill: none;
+  stroke: #e0c27a;
+  stroke-opacity: 0.25;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
 .casa {
   fill: #2f2817;
-  stroke: #f5c84c;
 }
 
 .tonica {
   fill: #f5c84c;
+}
+
+/* A sombra das paredes da janela: escura junto às bordas, a desvanecer para dentro */
+.sombra {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 7;
+  opacity: 0.6;
+}
+
+/* A borda dourada da tampa, por cima da sombra */
+.aresta {
+  fill: none;
   stroke: #f5c84c;
+  stroke-opacity: 0.6;
+  pointer-events: none;
 }
 
 .roda text {
@@ -45,29 +110,20 @@
   fill: #1c1508;
 }
 
-.roda .anel0 {
-  font-size: 23px;
-}
-
-.roda .anel1 {
-  font-size: 15px;
-}
-
-.roda .anel2 {
-  font-size: 10px;
-}
-
 .roda .grau {
-  font-size: 10px;
+  font-size: 11px;
   opacity: 0.75;
 }
 
 .roda .dica {
-  fill: #a59c90;
+  fill: #cfc6b8;
+  opacity: 0.85;
   font-size: 12px;
   font-weight: 400;
 }
 
+/* O pino de latão do centro: a cor vem do gradiente #pino */
 .eixo {
-  fill: #f5c84c;
+  stroke: #2a1d08;
+  stroke-opacity: 0.6;
 }

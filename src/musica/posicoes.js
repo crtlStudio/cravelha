@@ -1,12 +1,13 @@
-const SONS = { 'Dó': 0, 'Ré': 2, 'Mi': 4, 'Fá': 5, 'Sol': 7, 'Lá': 9, 'Si': 11 }
-const INTERVALOS = { maior: [0, 4, 7], menor: [0, 3, 7], 'dim.': [0, 3, 6] }
+export const SONS = { 'Dó': 0, 'Ré': 2, 'Mi': 4, 'Fá': 5, 'Sol': 7, 'Lá': 9, 'Si': 11 }
 const ULTIMA_CASA = 9
+const QUINTA = 7
 
-// Número da nota, de 0 (Dó) a 11 (Si)
+// Número da nota, de 0 (Dó) a 11 (Si). Aceita mais do que um sinal, como em Dó##
 export function som(nota) {
-  if (nota.endsWith('#')) return (SONS[nota.slice(0, -1)] + 1) % 12
-  if (nota.endsWith('b')) return (SONS[nota.slice(0, -1)] + 11) % 12
-  return SONS[nota]
+  const natural = nota.replace(/[#b]+$/, '')
+  const sinais = [...nota.slice(natural.length)]
+  const desvio = sinais.reduce((soma, sinal) => soma + (sinal === '#' ? 1 : -1), 0)
+  return (SONS[natural] + desvio + 12) % 12
 }
 
 // Quantos dedos são precisos (uma pestana conta como um)
@@ -27,9 +28,17 @@ function dificuldade(casas) {
   return (contarDedos(casas) + abertura + Math.min(...pisadas)) * 2 + mudas * 5
 }
 
-// Experimenta as combinações possíveis e devolve a mais fácil, por exemplo '0003'
-export function procurarPosicao(cordas, { nota, tipo }) {
-  const doAcorde = INTERVALOS[tipo].map((intervalo) => (som(nota) + intervalo) % 12)
+// As notas que uma posição tem de tocar. Nos acordes de quatro notas, a quinta perfeita
+// pode faltar, como é costume: Dó7 em x32310 e Dó6 em x32210 não têm Sol
+export function notasPrecisas(intervalos) {
+  return intervalos.length > 3 ? intervalos.filter((intervalo) => intervalo !== QUINTA) : intervalos
+}
+
+// Experimenta as combinações possíveis e devolve a mais fácil, por exemplo '0003'.
+// tonicaNoBaixo: a corda mais grave que se toca tem de dar a nota do acorde
+export function procurarPosicao(cordas, { nota, intervalos }, { tonicaNoBaixo = false } = {}) {
+  const doAcorde = intervalos.map((intervalo) => (som(nota) + intervalo) % 12)
+  const precisas = notasPrecisas(intervalos).map((intervalo) => (som(nota) + intervalo) % 12)
   const sons = cordas.map(som)
   let melhor = null
 
@@ -47,8 +56,9 @@ export function procurarPosicao(cordas, { nota, tipo }) {
     const pisadas = casas.filter((casa) => casa > 0)
     const abertura = pisadas.length ? Math.max(...pisadas) - Math.min(...pisadas) : 0
     const tocadas = casas.flatMap((casa, i) => (casa === null ? [] : [(sons[i] + casa) % 12]))
-    const completo = doAcorde.every((s) => tocadas.includes(s))
+    const completo = precisas.every((s) => tocadas.includes(s))
     if (!completo || abertura > 3 || contarDedos(casas) > 4) return
+    if (tonicaNoBaixo && tocadas[0] !== doAcorde[0]) return
 
     const valor = dificuldade(casas)
     if (!melhor || valor < melhor.valor) melhor = { casas, valor }

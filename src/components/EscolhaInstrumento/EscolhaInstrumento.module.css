@@ -30,6 +30,11 @@
   font: 600 16px system-ui, sans-serif;
 }
 
+/* Sem o contorno que o browser desenha à volta da lista escolhida */
+.escolhas select:focus {
+  outline: none;
+}
+
 /* A lista que abre precisa de fundo próprio, senão fica branco sobre branco */
 .escolhas :is(option, optgroup) {
   background: #26231e;

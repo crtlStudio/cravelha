@@ -1,15 +1,16 @@
-import { posicaoNaViola } from './viola'
-import { posicaoNoUkulele } from './ukulele'
-import { procurarPosicao } from './posicoes'
+import { posicaoNaViola } from './viola.js'
+import { posicaoNoUkulele } from './ukulele.js'
+import { procurarPosicao } from './posicoes.js'
 
 // As cordas leem-se da mais grossa para a mais fina.
 // Nas cordas duplas ou triplas, conta-se cada ordem como uma corda.
 // oitavas: a de cada corda (o Lá de 440 Hz é da 4.ª); nos pares em oitava, a mais grave
 // reentrante: a primeira corda da lista não é a mais grave
-// posicoes: escritas à mão; sem este campo, são calculadas
+// posicoes: as escritas à mão; as que lá não estão, ou sem este campo, são calculadas
+// tonicaNoBaixo: nas posições calculadas, a nota mais grave é a do acorde, como se toca na viola
 export const INSTRUMENTOS = [
-  { id: 'viola', nome: 'Viola', cordas: ['Mi', 'Lá', 'Ré', 'Sol', 'Si', 'Mi'], oitavas: [2, 2, 3, 3, 3, 4], posicoes: posicaoNaViola },
-  { id: 'viola-fado', nome: 'Viola de fado', cordas: ['Mi', 'Lá', 'Ré', 'Sol', 'Si', 'Mi'], oitavas: [2, 2, 3, 3, 3, 4], posicoes: posicaoNaViola },
+  { id: 'viola', nome: 'Viola', cordas: ['Mi', 'Lá', 'Ré', 'Sol', 'Si', 'Mi'], oitavas: [2, 2, 3, 3, 3, 4], posicoes: posicaoNaViola, tonicaNoBaixo: true },
+  { id: 'viola-fado', nome: 'Viola de fado', cordas: ['Mi', 'Lá', 'Ré', 'Sol', 'Si', 'Mi'], oitavas: [2, 2, 3, 3, 3, 4], posicoes: posicaoNaViola, tonicaNoBaixo: true },
   { id: 'guitarra-lisboa', nome: 'Guitarra de Lisboa', cordas: ['Ré', 'Lá', 'Si', 'Mi', 'Lá', 'Si'], oitavas: [3, 3, 3, 4, 4, 4] },
   { id: 'guitarra-coimbra', nome: 'Guitarra de Coimbra', cordas: ['Dó', 'Sol', 'Lá', 'Ré', 'Sol', 'Lá'], oitavas: [3, 3, 3, 4, 4, 4] },
   { id: 'cavaquinho-sol', nome: 'Cavaquinho', cordas: ['Sol', 'Sol', 'Si', 'Ré'], oitavas: [4, 4, 4, 5] },
@@ -30,7 +31,8 @@ export const INSTRUMENTOS = [
 ]
 
 export function posicaoDoAcorde(instrumento, acorde) {
-  return instrumento.posicoes
-    ? instrumento.posicoes(acorde)
-    : procurarPosicao(instrumento.cordas, acorde)
+  return (
+    instrumento.posicoes?.(acorde) ??
+    procurarPosicao(instrumento.cordas, acorde, { tonicaNoBaixo: instrumento.tonicaNoBaixo })
+  )
 }

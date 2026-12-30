@@ -1,13 +1,21 @@
 import { useRef, useState } from 'react'
 import { QUINTAS, acordesDaTonalidade, escrever } from '../../musica/acordes'
+import '@fontsource/cinzel/latin-500.css' // a letra do nome CRAVELHA, incluída na app para funcionar sem internet
 import styles from './Roda.module.css'
 
-// Os três anéis, de fora para dentro: maiores, menores e diminutos
+// Os três anéis, de fora para dentro: maiores, menores e diminutos.
+// texto e grau: distância ao centro do nome do acorde e do número do grau.
+// Os anéis de dentro são mais estreitos, por isso o texto fica mais para fora.
+// letra: tamanho do nome, que encolhe quando tem mais de 4 letras (Sol#m)
 const ANEIS = [
-  { fora: 164, dentro: 122 },
-  { fora: 122, dentro: 82 },
-  { fora: 82, dentro: 30 },
+  { fora: 166, dentro: 118, texto: 136, grau: 156, letra: 27 },
+  { fora: 118, dentro: 70, texto: 90, grau: 108, letra: 16 },
+  { fora: 70, dentro: 22, texto: 48, grau: 61, letra: 11 },
 ]
+
+function tamanhoDaLetra(anel, nome) {
+  return anel.letra * Math.min(1, 4 / nome.length)
+}
 
 // As sete casas abertas na tampa. "posicao" é o lugar do acorde na escala maior
 const JANELA = [
@@ -33,6 +41,51 @@ function fatia({ fora, dentro }) {
 
 function meio({ fora, dentro }) {
   return -(fora + dentro) / 2
+}
+
+// Setas curvas com ponta nos dois lados, <-->, à esquerda e à direita da janela,
+// nos anéis dos maiores e dos menores: a roda gira para os dois lados
+// inicio e fim: ângulos da seta; as dos menores são mais pequenas
+const TAMANHOS = [
+  { inicio: 54, fim: 80, asa: 3.5 },
+  { inicio: 57, fim: 73, asa: 3 },
+]
+const SETAS = [0, 1].flatMap((anel) =>
+  [1, -1].map((lado) => ({ raio: -meio(ANEIS[anel]), lado, ...TAMANHOS[anel] })),
+)
+
+function ponta(raio, angulo, recuo, asa) {
+  return `M${ponto(raio + asa, angulo + recuo)} L${ponto(raio, angulo)} L${ponto(raio - asa, angulo + recuo)}`
+}
+
+function seta({ raio, lado, inicio, fim, asa }) {
+  const [de, ate] = [inicio * lado, fim * lado]
+  const recuo = (asa + 0.5) * lado
+  return `M${ponto(raio, de)} A${raio} ${raio} 0 0 ${lado > 0 ? 1 : 0} ${ponto(raio, ate)}
+    ${ponta(raio, de, recuo, asa)} ${ponta(raio, ate, -recuo, asa)}`
+}
+
+// O brilho do metal escovado: fatias finas à volta do centro, mais claras
+// em cima à esquerda e em baixo à direita, com pequenas variações, como riscos do polimento
+const RAIOS = Array.from({ length: 90 }, (_, i) => {
+  const de = i * 4
+  const meioDaFatia = de + 2
+  const luz = (1 + Math.cos((2 * (meioDaFatia - 315) * Math.PI) / 180)) / 2
+  const risco = (Math.sin(i * 12.9898) * 43758.5453) % 1
+  return {
+    d: `M0 0 L${ponto(168, de)} A168 168 0 0 1 ${ponto(168, de + 4.2)}Z`,
+    brilho: 0.1 * luz ** 3 + 0.012 * Math.abs(risco),
+  }
+})
+
+// O mostrador do logótipo: um arco com 13 marcas e a agulha ao meio,
+// à volta de um centro que fica 115 abaixo do da roda
+const MOSTRADOR = {
+  arco: `M${ponto(70, -44)} A70 70 0 0 1 ${ponto(70, 44)}`,
+  marcas: Array.from({ length: 13 }, (_, i) => (i - 6) * 6.5)
+    .filter((angulo) => angulo !== 0)
+    .map((angulo) => `M${ponto(58, angulo)} L${ponto(65, angulo)}`),
+  agulha: `M${ponto(52, 0)} L${ponto(75, 0)}`,
 }
 
 // Ângulo do dedo em relação ao centro da roda (0 = em cima)
@@ -125,9 +178,54 @@ export default function Roda({ tonica, mudarTonica, modo, notacao }) {
           <path key={posicao} d={fatia(ANEIS[anel])} transform={`rotate(${casa * 30})`} />
         ))}
       </clipPath>
+      <filter id="desfoque" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="2.5" />
+      </filter>
+      {/* Metal escuro: mais claro ao centro, quase preto na borda */}
+      <radialGradient id="metal">
+        <stop offset="0" stopColor="#211b14" />
+        <stop offset="0.75" stopColor="#0e0b08" />
+        <stop offset="1" stopColor="#050403" />
+      </radialGradient>
+      <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#f7e2a6" />
+        <stop offset="0.5" stopColor="#d9ae55" />
+        <stop offset="1" stopColor="#9a7330" />
+      </linearGradient>
+      <linearGradient id="aro" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#f5d98b" />
+        <stop offset="0.3" stopColor="#8a6420" />
+        <stop offset="0.5" stopColor="#f2d283" />
+        <stop offset="0.75" stopColor="#6e4f19" />
+        <stop offset="1" stopColor="#e8c46e" />
+      </linearGradient>
+      {/* O pino do centro: uma bola de latão, com o brilho em cima à esquerda */}
+      <radialGradient id="pino" cx="0.4" cy="0.35" r="0.7">
+        <stop offset="0" stopColor="#fff6d6" />
+        <stop offset="0.35" stopColor="#e0b860" />
+        <stop offset="0.8" stopColor="#8a6420" />
+        <stop offset="1" stopColor="#3d2a0c" />
+      </radialGradient>
 
-      {/* A tampa, com as casas abertas */}
-      <circle className={styles.tampa} r="168" />
+      {/* A tampa, de metal escovado, com as casas abertas */}
+      <circle r="168" fill="url(#metal)" />
+      {RAIOS.map(({ d, brilho }, i) => (
+        <path key={i} className={styles.brilho} d={d} fillOpacity={brilho} />
+      ))}
+
+      {/* O mostrador do logótipo, com o nome por baixo */}
+      <g className={styles.logotipo} transform="translate(0 115)">
+        <path d={MOSTRADOR.arco} />
+        {MOSTRADOR.marcas.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+        <path className={styles.agulha} d={MOSTRADOR.agulha} />
+      </g>
+      <text className={styles.nome} y="104">CRAVELHA</text>
+
+      {SETAS.map((s) => (
+        <path key={`${s.raio}${s.lado}`} className={styles.seta} d={seta(s)} />
+      ))}
       {JANELA.map(({ casa, anel, posicao }) => (
         <path
           key={posicao}
@@ -150,15 +248,17 @@ export default function Roda({ tonica, mudarTonica, modo, notacao }) {
               const acorde = aberta
                 ? acordeEm(aberta.posicao)
                 : acordesDaTonalidade(nota, 'maior')[[0, 5, 6][a]]
+              const nome = escrever(acorde.nome, notacao)
 
               return (
                 <text
                   key={nota + a}
-                  className={`${styles[`anel${a}`]} ${aberta?.posicao === inicio ? styles.escuro : ''}`}
-                  y={meio(anel) + 7}
+                  className={aberta?.posicao === inicio ? styles.escuro : ''}
+                  y={-anel.texto}
+                  fontSize={tamanhoDaLetra(anel, nome)}
                   transform={`rotate(${i * 30})`}
                 >
-                  {escrever(acorde.nome, notacao)}
+                  {nome}
                 </text>
               )
             }),
@@ -166,20 +266,38 @@ export default function Roda({ tonica, mudarTonica, modo, notacao }) {
         </g>
       </g>
 
+      {/* Relevo: as paredes da janela fazem sombra no disco, que fica abaixo da tampa.
+          A luz vem de cima, por isso a sombra desce um pouco */}
+      <g clipPath="url(#janela)">
+        <g className={styles.sombra} filter="url(#desfoque)" transform="translate(0 2.5)">
+          {JANELA.map(({ casa, anel, posicao }) => (
+            <path key={posicao} d={fatia(ANEIS[anel])} transform={`rotate(${casa * 30})`} />
+          ))}
+        </g>
+      </g>
+      {/* A aresta da tampa, à volta das casas */}
+      {JANELA.map(({ casa, anel, posicao }) => (
+        <path key={posicao} className={styles.aresta} d={fatia(ANEIS[anel])} transform={`rotate(${casa * 30})`} />
+      ))}
+
       {/* Os graus, gravados na tampa */}
       {JANELA.map(({ casa, anel, posicao }) => (
         <text
           key={posicao}
           className={`${styles.grau} ${posicao === inicio ? styles.escuro : ''}`}
-          y={meio(ANEIS[anel]) - 12}
+          y={-ANEIS[anel].grau}
           transform={`rotate(${casa * 30})`}
         >
           {acordeEm(posicao).grau}
         </text>
       ))}
 
-      <text className={styles.dica} y="95">Arrasta para rodar</text>
-      <circle className={styles.eixo} r="9" />
+      {/* O aro dourado, por cima das casas */}
+      <circle className={styles.aro} r="166.5" />
+      <circle className={styles.aroDentro} r="161" />
+
+      <text className={styles.dica} y="140">Arrasta para rodar</text>
+      <circle className={styles.eixo} r="10" fill="url(#pino)" />
     </svg>
   )
 }

@@ -23,6 +23,15 @@ const POSICOES = {
 // Notas com o mesmo som mas outro nome
 export const IGUAIS = { 'Réb': 'Dó#', 'Mib': 'Ré#', 'Solb': 'Fá#', 'Láb': 'Sol#', 'Sib': 'Lá#', 'Mi#': 'Fá' }
 
-export function posicaoNaViola({ nota, tipo }) {
-  return POSICOES[tipo][IGUAIS[nota] ?? nota]
+// Variantes em que a posição calculada não é a que se costuma tocar.
+// As que não estão aqui são calculadas
+const VARIANTES = {
+  '6': { 'Lá': 'x02222' },
+  sus4: { 'Ré': 'xx0233' },
+}
+
+// Devolve undefined quando a posição não está escrita, para ser calculada
+export function posicaoNaViola({ nota, tipo, variante }) {
+  const tabela = variante ? VARIANTES[variante] : POSICOES[tipo]
+  return tabela?.[IGUAIS[nota] ?? nota]
 }

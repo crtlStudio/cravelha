@@ -1,5 +1,6 @@
 import Interruptor from '../Interruptor/Interruptor'
 import { NOTACOES } from '../../musica/acordes'
+import { version } from '../../../package.json'
 import styles from './Definicoes.module.css'
 
 export default function Definicoes({ notacao, mudarNotacao, voltar }) {
@@ -19,6 +20,7 @@ export default function Definicoes({ notacao, mudarNotacao, voltar }) {
           <Interruptor opcoes={NOTACOES} valor={notacao} mudar={mudarNotacao} />
         </div>
       </div>
+      <p className={styles.versao}>Versão {version}</p>
     </>
   )
 }
