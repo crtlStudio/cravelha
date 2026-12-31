@@ -19,6 +19,7 @@ export default function Definicoes({ notacao, mudarNotacao, voltar }) {
           <span>Notas</span>
           <Interruptor opcoes={NOTACOES} valor={notacao} mudar={mudarNotacao} />
         </div>
+        <a className={`${styles.linha} ${styles.ligacao}`} href="/privacidade.html">Política de Privacidade</a>
       </div>
       <p className={styles.versao}>Versão {version}</p>
     </>

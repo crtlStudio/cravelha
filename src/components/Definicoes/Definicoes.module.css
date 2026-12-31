@@ -45,6 +45,12 @@
   padding: 8px 8px 8px 16px;
 }
 
+.ligacao {
+  min-height: 48px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f5c84c;
+}
+
 /* No canto de baixo, à direita, por cima do menu */
 .versao {
   position: fixed;
