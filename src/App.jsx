@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Menu from './components/Menu/Menu'
 import Escalas from './components/Escalas/Escalas'
 import Acordes from './components/Acordes/Acordes'
@@ -13,16 +13,29 @@ const ECRAS = {
 }
 
 export default function App() {
-  const [ecra, setEcra] = useState('escalas')
-  const [anterior, setAnterior] = useState('escalas')
+  const [separador, setSeparador] = useState('escalas')
+  // As Definições são uma entrada no histórico, para o botão Voltar do telemóvel as fechar
+  const [emDefinicoes, setEmDefinicoes] = useState(() => history.state === 'definicoes')
   const [tonica, setTonica] = useState('Dó')
   const [modo, setModo] = useState('maior')
   const [notacao, setNotacao] = useState(() => localStorage.getItem('notacao') ?? 'Dó Ré Mi')
+  const ecra = emDefinicoes ? 'definicoes' : separador
   const EcraAtual = ECRAS[ecra]
 
+  useEffect(() => {
+    const aoNavegar = (e) => setEmDefinicoes(e.state === 'definicoes')
+    window.addEventListener('popstate', aoNavegar)
+    return () => window.removeEventListener('popstate', aoNavegar)
+  }, [])
+
   function mudarEcra(novo) {
-    if (ecra !== 'definicoes') setAnterior(ecra)
-    setEcra(novo)
+    if (novo !== 'definicoes') {
+      setSeparador(novo)
+      if (emDefinicoes) history.back()
+    } else if (!emDefinicoes) {
+      history.pushState('definicoes', '')
+      setEmDefinicoes(true)
+    }
   }
 
   function mudarNotacao(nova) {
@@ -40,7 +53,7 @@ export default function App() {
           mudarModo={setModo}
           notacao={notacao}
           mudarNotacao={mudarNotacao}
-          voltar={() => setEcra(anterior)}
+          voltar={() => history.back()}
         />
       </main>
       <Menu ecra={ecra} mudarEcra={mudarEcra} />
