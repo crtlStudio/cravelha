@@ -35,7 +35,27 @@ export default function Afinador({ notacao }) {
   })
 
   // Cada tentativa volta a pedir o microfone
-  useEffect(() => ouvirMicrofone((ouvida) => aoOuvir(ouvida), (bloqueado) => aoFalhar(bloqueado)), [tentativa])
+  useEffect(() => {
+    const ligar = () => ouvirMicrofone((ouvida) => aoOuvir(ouvida), (bloqueado) => aoFalhar(bloqueado))
+    let desligar = ligar()
+
+    // Ao sair da app ou mudar de separador, larga o microfone. Ao voltar, liga-o outra vez
+    function aoMudarVisibilidade() {
+      if (document.hidden) {
+        desligar()
+        desligar = () => {}
+        aoOuvir(null)
+      } else {
+        desligar = ligar()
+      }
+    }
+
+    document.addEventListener('visibilitychange', aoMudarVisibilidade)
+    return () => {
+      document.removeEventListener('visibilitychange', aoMudarVisibilidade)
+      desligar()
+    }
+  }, [tentativa])
 
   function escolherCorda(i) {
     setCorda(i)
