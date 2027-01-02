@@ -19,5 +19,8 @@
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">#000000</item>
+        <!-- O logo com o nome, no arranque. Só se vê o círculo do meio da imagem -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/arranque</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>
